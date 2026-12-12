@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import { FaUserCircle } from "react-icons/fa"
 import { FiLogOut, FiMenu, FiPlus, FiX } from "react-icons/fi"
 import LanguageSelector from "./LanguageSelector"
+import ConfirmDialog from "./ConfirmDialog"
 
 export default function LoggedInChatSidebar({ userName, onNewChat, onProfile, onLogout, languageLocked = false }) {
   const { t } = useTranslation()
@@ -127,51 +128,15 @@ export default function LoggedInChatSidebar({ userName, onNewChat, onProfile, on
       )}
 
       {/* Logout confirmation. Rendered once, above the mobile drawer (z-[70]). */}
-      {showLogoutConfirm && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 px-4"
-          onClick={() => setShowLogoutConfirm(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="logout-confirm-message"
-            className="relative w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
-            onClick={e => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setShowLogoutConfirm(false)}
-              aria-label={t("closeDialog")}
-              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100"
-            >
-              <FiX className="text-xl" />
-            </button>
-
-            <p id="logout-confirm-message" className="pt-4 pr-6 text-base text-slate-600">
-              {t("logoutConfirmMessage")}
-            </p>
-
-            <div className="mt-6 flex gap-3">
-              <button
-                type="button"
-                onClick={() => setShowLogoutConfirm(false)}
-                className="h-11 flex-1 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium"
-              >
-                {t("cancel")}
-              </button>
-              <button
-                type="button"
-                onClick={confirmLogout}
-                className="h-11 flex-1 rounded-lg text-white font-medium"
-                style={{ backgroundColor: "#572E91" }}
-              >
-                {t("logout")}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          {/* Logout confirmation. Rendered once, above the mobile drawer. */}
+      <ConfirmDialog
+        open={showLogoutConfirm}
+        message={t("logoutConfirmMessage")}
+        confirmLabel={t("logout")}
+        cancelLabel={t("cancel")}
+        onConfirm={confirmLogout}
+        onCancel={() => setShowLogoutConfirm(false)}
+      />
     </>
   )
 }
