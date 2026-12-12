@@ -155,5 +155,8 @@
   "ssoRedirectingHome": "तुम्हाला मुख्यपृष्ठावर पुनर्निर्देशित करत आहे…",
   "selectedCount": "{{count}} निवडले",
   "submit": "सबमिट करा",
-  "logoutConfirmMessage":"तुम्हाला नक्की लॉग आउट करायचे आहे का?"
+  "logoutConfirmMessage":"तुम्हाला नक्की लॉग आउट करायचे आहे का?",
+  "openMenu": "मेनू उघडा",
+  "closeMenu": "मेनू बंद करा",
+  "closeDialog": "बंद करा"
 }
