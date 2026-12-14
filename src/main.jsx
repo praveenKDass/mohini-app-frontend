@@ -30,6 +30,7 @@ import "react-pdf/dist/Page/TextLayer.css"
 import App from "./App"
 import { BrowserRouter } from "react-router-dom"
 import env from "./utils/env"
+import { isPageReloading } from "./utils/pageReload"
 
 // Runtime env config (window._env_, see public/env-config.js) is loaded here
 // as a dynamically-injected classic <script>, not a static <script> tag in
@@ -58,6 +59,11 @@ function loadEnvConfig() {
 // error then propagates to RouteErrorBoundary instead.
 const PRELOAD_RELOAD_KEY = "vite-preload-reload-at"
 window.addEventListener("vite:preloadError", event => {
+  // The page is already reloading (e.g. New chat). Safari (WebKit) cancels in-flight chunk
+  // loads when a reload starts, which lands here. A second reload() at this point would
+  // reload whatever URL the dying page has moved to (e.g. "/"), not the chat. Let the
+  // original reload finish.
+  if (isPageReloading()) return
   let lastReload = 0
   try {
     lastReload = Number(sessionStorage.getItem(PRELOAD_RELOAD_KEY)) || 0
