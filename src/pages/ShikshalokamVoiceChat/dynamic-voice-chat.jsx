@@ -66,6 +66,7 @@ import { buildWrapperProfileUrl } from "../../auth/wrapperUrl"
 import MultipleChoiceQuestions from "../../components/MultipleChoiceQuestions/MultipleChoiceQuestions"
 import { isMCQEligible, extractMCQQuestionText } from "../../utils/mcqUtils"
 import { getDeviceId} from "../../utils/deviceId"
+import { markPageReloading, reloadPage } from "../../utils/pageReload"
 import { logoutFlow, clearGuestChoice, setTabFlow } from "../../auth/flowTokenStore"
 import { logoutApi } from "../../api/endpoints/auth"
 
@@ -2360,6 +2361,9 @@ const DynamicVoiceChat = ({ type = "" }) => {
     if (e) {
       e.preventDefault()
     }
+    // Set before the state below is cleared: ChatContainer reacts to the empty session
+    // and must not run setup or redirect on this page, which is about to reload.
+    markPageReloading()
     setIsLoading(true)
     removeChatHistory()
     setIsOldChatOpen(false)
@@ -2376,7 +2380,7 @@ const DynamicVoiceChat = ({ type = "" }) => {
     setIsLoading(false)
     setDidUserMute(false)
 
-    window.location.reload()
+    reloadPage()
   }
 
   const handleChildFlowChange = e => {

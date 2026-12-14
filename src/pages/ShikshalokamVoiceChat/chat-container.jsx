@@ -15,6 +15,7 @@ import useSmartChatStorage from "../../hooks/useSmartChatStorage"
 import useUrlFlow from "../../hooks/useUrlFlow"
 import useUserDataSessionStore from "../../store/slices/userData/userDataSession"
 import { getDeviceEmail, getDeviceId } from "../../utils/deviceId"
+import { isPageReloading } from "../../utils/pageReload"
 
 const GUEST_PASSWORD = "grit@123"
 
@@ -131,6 +132,8 @@ function ChatContainer() {
       setIsLoading(false)
     } catch (error) {
       console.error("Error during initial setup:", error)
+      // Page is reloading (e.g. New chat): iOS fails the cancelled requests. Do not redirect.
+      if (isPageReloading()) return
       if (error?.status === 409) {
         navigate(ROUTES.SHIKSHAGRAHA_REPOSITORY, {
           replace: true,
@@ -151,6 +154,8 @@ function ChatContainer() {
 
   useEffect(() => {
     if (!flowInfo) return
+    // New chat cleared the session and is reloading: the reloaded page runs setup.
+    if (isPageReloading()) return
 
     // Setup is complete only when the Mitra profile id and the chat session both exist.
     const isSetupComplete = Boolean(profileToUse && sessionId)
